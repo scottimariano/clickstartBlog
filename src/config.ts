@@ -2,7 +2,8 @@ import type { Site, SocialObjects } from "./types";
 import type { GiscusProps } from "@giscus/react";
 
 export const SITE: Site = {
-  website: process.env.SITE_URL ?? "http://localhost:4321/",
+  // process only exists at build time; config.ts is also bundled for the browser
+  website: globalThis.process?.env.SITE_URL ?? "http://localhost:4321/",
   author: "Mariano Scotti",
   desc: "A blog to share my developer journey",
   title: "Clickstart",
@@ -137,9 +138,9 @@ export const SOCIALS: SocialObjects = [
 
 export const GISCUS: GiscusProps = {
   repo: "scottimariano/clickstartBlog",
-  repoId: "R_kgDOK2QBGQ",
+  repoId: "R_kgDOWgim5Q",
   category: "Blog Post Comments",
-  categoryId: "DIC_kwDOK2QBGc4CiT4c",
+  categoryId: "DIC_kwDOWgim5c4DOSQt",
   mapping: "pathname",
   reactionsEnabled: "0",
   emitMetadata: "0",
