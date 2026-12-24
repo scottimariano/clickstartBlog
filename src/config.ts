@@ -22,10 +22,10 @@ export const LOGO_IMAGE = {
 
 export const SOCIALS: SocialObjects = [
   {
-    name: "Github",
-    href: "https://github.com/scottimariano",
-    linkTitle: ` Mariano on Github`,
-    active: true,
+    name: "GitLab",
+    href: "https://gitlab.com/scottimariano",
+    linkTitle: `Mariano on GitLab`,
+    active: false,
   },
   {
     name: "Facebook",
@@ -103,12 +103,6 @@ export const SOCIALS: SocialObjects = [
     name: "Discord",
     href: "https://github.com/satnaing/astro-paper",
     linkTitle: `${SITE.title} on Discord`,
-    active: false,
-  },
-  {
-    name: "GitLab",
-    href: "https://github.com/satnaing/astro-paper",
-    linkTitle: `${SITE.title} on GitLab`,
     active: false,
   },
   {
