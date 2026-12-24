@@ -23,7 +23,6 @@ pnpm-debug.log*
 .astro
 
 # ignore Jampack cache files
-.jampack/
 
 # yarn
 .yarn/*
