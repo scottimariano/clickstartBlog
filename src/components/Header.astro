@@ -5,19 +5,24 @@ import logoBlack from "../assets/images/logo.png"
 import logoWhite from "../assets/images/logo_white.png"
 import Hr from "./Hr.astro";
 import LinkButton from "./LinkButton.astro";
+import { getLangFromUrl, localePath, otherLang, swapLangPath, ui } from "@i18n";
 
 export interface Props {
   activeNav?: "posts" | "tags" | "about" | "search";
+  /** same page in the other language (defaults to swapping the /es prefix) */
+  altHref?: string;
 }
 
-const { activeNav } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = ui[lang];
+const { activeNav, altHref = swapLangPath(Astro.url) } = Astro.props;
 ---
 
 <header>
-  <a id="skip-to-content" href="#main-content">Skip to content</a>
+  <a id="skip-to-content" href="#main-content">{t.skipToContent}</a>
   <div class="nav-container">
     <div class="top-nav-wrap">
-      <a href="/" class="whitespace-nowrap">
+      <a href={localePath(lang, "/")} class="whitespace-nowrap">
         {
           LOGO_IMAGE.enable ? (
             <Image 
@@ -38,7 +43,9 @@ const { activeNav } = Astro.props;
       <nav id="nav-menu">
         <button
           class="hamburger-menu focus-outline"
-          aria-label="Open Menu"
+          aria-label={t.openMenu}
+          data-open-label={t.openMenu}
+          data-close-label={t.closeMenu}
           aria-expanded="false"
           aria-controls="menu-items"
         >
@@ -63,28 +70,39 @@ const { activeNav } = Astro.props;
         </button>
         <ul id="menu-items" class="display-none sm:flex">
           <li>
-            <a href="/posts" class={activeNav === "posts" ? "active" : ""}>
-              Posts
+            <a href={localePath(lang, "/posts")} class={activeNav === "posts" ? "active" : ""}>
+              {t.posts}
             </a>
           </li>
           <li>
-            <a href="/tags" class={activeNav === "tags" ? "active" : ""}>
-              Tags
+            <a href={localePath(lang, "/tags")} class={activeNav === "tags" ? "active" : ""}>
+              {t.tags}
             </a>
           </li>
           <li>
             <a href="https://www.linkedin.com/in/marianoscotti/" class={activeNav === "about" ? "active" : ""} target="_blank" rel="noopener noreferrer">
-              About Me
+              {t.aboutMe}
+            </a>
+          </li>
+          <li>
+            <a
+              href={altHref}
+              hreflang={otherLang(lang)}
+              lang={otherLang(lang)}
+              title={t.switchLang}
+              aria-label={t.switchLang}
+            >
+              {otherLang(lang).toUpperCase()}
             </a>
           </li>
           <li>
             <LinkButton
-              href="/search"
+              href={localePath(lang, "/search")}
               className={`focus-outline p-3 sm:p-1 ${
                 activeNav === "search" ? "active" : ""
               } flex`}
-              ariaLabel="search"
-              title="Search"
+              ariaLabel={t.search}
+              title={t.search}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -101,7 +119,7 @@ const { activeNav } = Astro.props;
                 <button
                   id="theme-btn"
                   class="focus-outline"
-                  title="Toggles light & dark"
+                  title={t.toggleTheme}
                   aria-label="auto"
                   aria-live="polite"
                 >
@@ -146,7 +164,7 @@ const { activeNav } = Astro.props;
     @apply flex w-full flex-col items-center sm:ml-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0;
   }
   nav ul {
-    @apply mt-4 grid w-44 grid-cols-2 grid-rows-4 gap-x-2 gap-y-2 sm:ml-0 sm:mt-0 sm:w-auto sm:gap-x-5 sm:gap-y-0;
+    @apply mt-4 grid w-44 grid-cols-2 grid-rows-5 gap-x-2 gap-y-2 sm:ml-0 sm:mt-0 sm:w-auto sm:gap-x-5 sm:gap-y-0;
   }
   nav ul li {
     @apply col-span-2 flex items-center justify-center;
@@ -208,7 +226,9 @@ const { activeNav } = Astro.props;
       menuBtn.setAttribute("aria-expanded", menuExpanded ? "false" : "true");
       menuBtn.setAttribute(
         "aria-label",
-        menuExpanded ? "Open Menu" : "Close Menu"
+        (menuExpanded
+          ? menuBtn.getAttribute("data-open-label")
+          : menuBtn.getAttribute("data-close-label")) ?? ""
       );
       menuItems?.classList.toggle("display-none");
     });

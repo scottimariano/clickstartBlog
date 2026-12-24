@@ -1,10 +1,13 @@
 ---
+import { getLangFromUrl, localePath } from "@i18n";
+
 export interface Props {
   name: string;
   size?: "sm" | "lg";
 }
 
 const { name, size = "sm" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
 ---
 
 <li
@@ -13,7 +16,7 @@ const { name, size = "sm" } = Astro.props;
   }`}
 >
   <a
-    href={`/tags/${name.toLowerCase()}`}
+    href={localePath(lang, `/tags/${name.toLowerCase()}`)}
     transition:name={name.toLowerCase()}
     class={`${size === "sm" ? "text-sm" : "text-lg"} pr-2 group`}
   >

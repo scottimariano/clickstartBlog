@@ -15,7 +15,7 @@ commentsAvailable: true
 
 Their goal is to provide a catalog of reusable elements in the design of software systems and avoid repetition in the search for solutions to problems that are already known and solved.
 
-![Software Patterns Design](../../assets/images/posts/softwareDeveloper.webp)
+![Software Patterns Design](../../../assets/images/posts/softwareDeveloper.webp)
 
 ## Table of contents
 

@@ -3,10 +3,17 @@ import { SITE } from "@config";
 import Posts from "@layouts/Posts.astro";
 import getSortedPosts from "@utils/getSortedPosts";
 import getPageNumbers from "@utils/getPageNumbers";
+import {
+  langPaths,
+  type Lang,
+} from "@i18n";
+import { getPosts } from "@utils/getPosts";
 
-import { getCollection } from "astro:content";
+export const getStaticPaths = langPaths;
 
-const posts = await getCollection("blog");
+const lang = Astro.props.lang as Lang;
+
+const posts = await getPosts(lang);
 
 const sortedPosts = getSortedPosts(posts);
 
@@ -15,4 +22,9 @@ const totalPages = getPageNumbers(sortedPosts.length);
 const paginatedPosts = sortedPosts.slice(0, SITE.postPerPage);
 ---
 
-<Posts posts={paginatedPosts} pageNum={1} totalPages={totalPages.length} />
+<Posts
+  posts={paginatedPosts}
+  pageNum={1}
+  totalPages={totalPages.length}
+  lang={lang}
+/>

@@ -15,7 +15,7 @@ commentsAvailable: true
 
 Many times we hear the term API, but do we really know what it means?
 
-![What are APIs](../../assets/images/posts/api_picture.jpeg)
+![What are APIs](../../../assets/images/posts/api_picture.jpeg)
 
 ## Table of contents
 
@@ -43,7 +43,7 @@ You can also categorize APIs according to their architectural style, of which th
 - **Webhooks:** Webhooks are used to implement event-driven architectures, in which requests are automatically sent in response to event-based triggers. For instance, when a specific event occurs in an application, such as a payment being made, the application can send an HTTP request to a pre-configured webhook URL with the relevant event data in the request payload. The system that receives the webhook can then process the event and take the appropriate action.
 - **gRPC:** RPC stands for Remote Procedure Call, and gRPC APIs were originated by Google. In gRPC architectures, a client can call on a server as if it were a local object, which makes it easier for distributed applications and systems to communicate with one another.
 
-![APIs Protocols](../../assets/images/posts/api_protocols.png)
+![APIs Protocols](../../../assets/images/posts/api_protocols.png)
 
 ## API use cases
 

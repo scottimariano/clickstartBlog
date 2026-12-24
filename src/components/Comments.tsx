@@ -5,11 +5,13 @@ import { useEffect, useState } from "react";
 interface CommentsProps {
   lightTheme?: Theme;
   darkTheme?: Theme;
+  lang?: string;
 }
 
 export default function Comments({
   lightTheme = "light",
   darkTheme = "transparent_dark",
+  lang = "en",
 }: CommentsProps) {
   const [theme, setTheme] = useState(() => {
     const currentTheme = localStorage.getItem("theme");
@@ -45,7 +47,11 @@ export default function Comments({
 
   return (
     <div className="mt-8">
-      <Giscus theme={theme === "light" ? lightTheme : darkTheme} {...GISCUS} />
+      <Giscus
+        {...GISCUS}
+        lang={lang}
+        theme={theme === "light" ? lightTheme : darkTheme}
+      />
     </div>
   );
 }

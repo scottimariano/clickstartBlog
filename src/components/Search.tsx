@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useMemo } from "react";
 import Card from "@components/Card";
 import slugify from "@utils/slugify";
 import type { CollectionEntry } from "astro:content";
+import { localePath, ui, type Lang } from "@i18n";
 
 export type SearchItem = {
   title: string;
@@ -12,6 +13,7 @@ export type SearchItem = {
 
 interface Props {
   searchList: SearchItem[];
+  lang: Lang;
 }
 
 interface SearchResult {
@@ -19,7 +21,8 @@ interface SearchResult {
   refIndex: number;
 }
 
-export default function SearchBar({ searchList }: Props) {
+export default function SearchBar({ searchList, lang }: Props) {
+  const t = ui[lang];
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputVal, setInputVal] = useState("");
   const [searchResults, setSearchResults] = useState<SearchResult[] | null>(
@@ -86,7 +89,7 @@ export default function SearchBar({ searchList }: Props) {
         border-opacity-40 bg-skin-fill py-3 pl-10
         pr-3 placeholder:italic placeholder:text-opacity-75 
         focus:border-skin-accent focus:outline-none"
-          placeholder="Search for anything..."
+          placeholder={t.searchPlaceholder}
           type="text"
           name="search"
           value={inputVal}
@@ -99,11 +102,7 @@ export default function SearchBar({ searchList }: Props) {
 
       {inputVal.length > 1 && (
         <div className="mt-8">
-          Found {searchResults?.length}
-          {searchResults?.length && searchResults?.length === 1
-            ? " result"
-            : " results"}{" "}
-          for '{inputVal}'
+          {t.searchFound(searchResults?.length ?? 0, inputVal)}
         </div>
       )}
 
@@ -111,8 +110,9 @@ export default function SearchBar({ searchList }: Props) {
         {searchResults &&
           searchResults.map(({ item, refIndex }) => (
             <Card
-              href={`/posts/${slugify(item.data)}`}
+              href={localePath(lang, `/posts/${slugify(item.data)}`)}
               frontmatter={item.data}
+              lang={lang}
               key={`${refIndex}-${slugify(item.data)}`}
             />
           ))}

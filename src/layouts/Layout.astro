@@ -2,6 +2,7 @@
 import { SITE } from "@config";
 import "@styles/base.css";
 import { ClientRouter } from "astro:transitions";
+import { getLangFromUrl, otherLang, swapLangPath, ui } from "@i18n";
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -11,14 +12,21 @@ export interface Props {
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
+  altHref?: string;
+  /** false when altHref is just the other language's home (no translation) */
+  translated?: boolean;
 }
+
+const lang = getLangFromUrl(Astro.url);
 
 const {
   title = SITE.title,
   author = SITE.author,
-  description = SITE.desc,
+  description = ui[lang].siteDesc,
   ogImage = SITE.ogImage,
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
+  altHref = swapLangPath(Astro.url),
+  translated = true,
 } = Astro.props;
 
 const socialImageURL = new URL(
@@ -28,12 +36,24 @@ const socialImageURL = new URL(
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
+    {
+      translated && (
+        <>
+          <link rel="alternate" hreflang={lang} href={canonicalURL} />
+          <link
+            rel="alternate"
+            hreflang={otherLang(lang)}
+            href={new URL(altHref, Astro.site).href}
+          />
+        </>
+      )
+    }
     <meta name="generator" content={Astro.generator} />
 
     <!-- General Meta Tags -->

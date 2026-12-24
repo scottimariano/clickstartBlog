@@ -1,21 +1,38 @@
 ---
-// Remove current url path and remove trailing slash if exists
-const currentUrlPath = Astro.url.pathname.replace(/\/+$/, "");
+import { getLangFromUrl, localePath, ui } from "@i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const t = ui[lang];
+
+// Remove current url path, the /es prefix and the trailing slash if exists
+const currentUrlPath = Astro.url.pathname
+  .replace(/^\/es(?=\/|$)/, "")
+  .replace(/\/+$/, "");
 
 // Get url array from path
 // eg: /tags/tailwindcss => ['tags', 'tailwindcss']
 const breadcrumbList = currentUrlPath.split("/").slice(1);
 
+// Translated labels for the first url segment
+const labels: Record<string, string> = {
+  tags: t.tags,
+  search: t.search,
+};
+
 // if breadcrumb is Home > Posts > 1 <etc>
 // replace Posts with Posts (page number)
 breadcrumbList[0] === "posts" &&
-  breadcrumbList.splice(0, 2, `Posts (page ${breadcrumbList[1] || 1})`);
+  breadcrumbList.splice(
+    0,
+    2,
+    `${t.posts} (${t.page} ${breadcrumbList[1] || 1})`
+  );
 ---
 
 <nav class="breadcrumb" aria-label="breadcrumb">
   <ul>
     <li>
-      <a href="/">Home</a>
+      <a href={localePath(lang, "/")}>{t.home}</a>
       <span aria-hidden="true">&nbsp;&gt;&nbsp;</span>
     </li>
     {
@@ -27,12 +44,14 @@ breadcrumbList[0] === "posts" &&
               aria-current="page"
             >
               {/* make the last part lowercase in Home > Tags > some-tag */}
-              {breadcrumb}
+              {index === 0 ? labels[breadcrumb] ?? breadcrumb : breadcrumb}
             </span>
           </li>
         ) : (
           <li>
-            <a href={`/${breadcrumb}`}>{breadcrumb}</a>
+            <a href={localePath(lang, `/${breadcrumb}`)}>
+              {labels[breadcrumb] ?? breadcrumb}
+            </a>
             <span aria-hidden="true">&nbsp;&gt;&nbsp;</span>
           </li>
         )

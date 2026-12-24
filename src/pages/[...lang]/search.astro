@@ -1,14 +1,24 @@
 ---
-import { getCollection } from "astro:content";
 import { SITE } from "@config";
 import Layout from "@layouts/Layout.astro";
 import Main from "@layouts/Main.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import SearchBar from "@components/Search";
+import {
+  langPaths,
+  ui,
+  type Lang,
+} from "@i18n";
+import { getPosts } from "@utils/getPosts";
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.props.lang as Lang;
+const t = ui[lang];
 
 // Retrieve all articles
-const posts = await getCollection("blog", ({ data }) => !data.draft);
+const posts = await getPosts(lang);
 
 // List of items to search in
 const searchList = posts.map(({ data }) => ({
@@ -18,10 +28,10 @@ const searchList = posts.map(({ data }) => ({
 }));
 ---
 
-<Layout title={`Search | ${SITE.title}`}>
+<Layout title={`${t.search} | ${SITE.title}`} description={t.siteDesc}>
   <Header activeNav="search" />
-  <Main pageTitle="Search" pageDesc="Search any article ...">
-    <SearchBar client:load searchList={searchList} />
+  <Main pageTitle={t.search} pageDesc={t.searchDesc}>
+    <SearchBar client:load searchList={searchList} lang={lang} />
   </Main>
   <Footer />
 </Layout>

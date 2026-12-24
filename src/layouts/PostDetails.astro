@@ -7,12 +7,17 @@ import Datetime from "@components/Datetime";
 import Comments from "@components/Comments";
 import { type CollectionEntry, render } from "astro:content";
 import { slugifyStr } from "@utils/slugify";
+import { localePath, ui, type Lang } from "@i18n";
 
 export interface Props {
   post: CollectionEntry<"blog">;
+  lang: Lang;
+  altHref?: string;
+  translated?: boolean;
 }
 
-const { post } = Astro.props;
+const { post, lang, altHref, translated } = Astro.props;
+const t = ui[lang];
 
 const { title, author, description, ogImage, canonicalURL, pubDatetime, tags, commentsAvailable } =
   post.data;
@@ -21,7 +26,7 @@ const { Content } = await render(post);
 
 const ogImageUrl = typeof ogImage === "string" ? ogImage : ogImage?.src;
 const ogUrl = new URL(
-  ogImageUrl ?? `/posts/${slugifyStr(title)}.png`,
+  ogImageUrl ?? localePath(lang, `/posts/${slugifyStr(title)}.png`),
   Astro.url.origin
 ).href;
 ---
@@ -32,8 +37,10 @@ const ogUrl = new URL(
   description={description}
   ogImage={ogUrl}
   canonicalURL={canonicalURL}
+  altHref={altHref}
+  translated={translated}
 >
-  <Header />
+  <Header altHref={altHref} />
   <div class="mx-auto flex w-full max-w-3xl justify-start px-2">
     <button
       class="focus-outline mb-2 mt-8 flex hover:opacity-75"
@@ -43,12 +50,12 @@ const ogUrl = new URL(
         ><path
           d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"
         ></path>
-      </svg><span>Go back</span>
+      </svg><span>{t.goBack}</span>
     </button>
   </div>
   <main id="main-content">
     <h1 transition:name={slugifyStr(title)} class="post-title">{title}</h1>
-    <Datetime datetime={pubDatetime} size="lg" className="my-2" />
+    <Datetime datetime={pubDatetime} size="lg" className="my-2" lang={lang} />
     <article id="article" role="article" class="prose mx-auto mt-8 max-w-3xl">
       <Content />
     </article>
@@ -57,7 +64,7 @@ const ogUrl = new URL(
       {tags.map(tag => <Tag name={slugifyStr(tag)} />)}
     </ul>
     
-    {commentsAvailable && <Comments client:only />}
+    {commentsAvailable && <Comments client:only lang={lang} />}
   </main>
   <Footer />
 </Layout>

@@ -1,6 +1,7 @@
 ---
 import Hr from "./Hr.astro";
 import Socials from "./Socials.astro";
+import { getLangFromUrl, ui } from "@i18n";
 
 const currentYear = new Date().getFullYear();
 
@@ -9,6 +10,7 @@ export interface Props {
 }
 
 const { noMarginTop = false } = Astro.props;
+const t = ui[getLangFromUrl(Astro.url)];
 ---
 
 <footer class={`${noMarginTop ? "" : "mt-auto"}`}>
@@ -18,7 +20,7 @@ const { noMarginTop = false } = Astro.props;
     <div class="copyright-wrapper">
       <span>Copyright &#169; {currentYear}</span>
       <span class="separator">&nbsp;|&nbsp;</span>
-      <span>All rights reserved.</span>
+      <span>{t.rights}</span>
     </div>
   </div>
 </footer>

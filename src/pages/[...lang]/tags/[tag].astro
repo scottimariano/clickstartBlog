@@ -1,0 +1,83 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Main from "@layouts/Main.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import Card from "@components/Card";
+import getUniqueTags from "@utils/getUniqueTags";
+import getPostsByTag from "@utils/getPostsByTag";
+import slugify from "@utils/slugify";
+import { SITE } from "@config";
+import getSortedPosts from "@utils/getSortedPosts";
+import {
+  LANGS,
+  DEFAULT_LANG,
+  localePath,
+  otherLang,
+  ui,
+  type Lang,
+} from "@i18n";
+import { getPosts } from "@utils/getPosts";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of LANGS) {
+    const posts = await getPosts(lang);
+    const otherTags = getUniqueTags(await getPosts(otherLang(lang)));
+    for (const tag of getUniqueTags(posts)) {
+      paths.push({
+        params: { lang: lang === DEFAULT_LANG ? undefined : lang, tag },
+        props: {
+          lang,
+          tag,
+          posts: getSortedPosts(getPostsByTag(posts, tag)),
+          // same tag in the other language if it exists, else its tag list
+          translated: otherTags.includes(tag),
+          altHref: localePath(
+            otherLang(lang),
+            otherTags.includes(tag) ? `/tags/${tag}` : "/tags"
+          ),
+        },
+      });
+    }
+  }
+  return paths;
+}
+
+const { lang, tag, posts, altHref, translated } = Astro.props as {
+  lang: Lang;
+  tag: string;
+  posts: Awaited<ReturnType<typeof getPosts>>;
+  altHref: string;
+  translated: boolean;
+};
+const t = ui[lang];
+---
+
+<Layout
+  title={`Tag:${tag} | ${SITE.title}`}
+  description={t.siteDesc}
+  altHref={altHref}
+  translated={translated}
+>
+  <Header activeNav="tags" altHref={altHref} />
+  <Main
+    pageTitle={[`Tag:`, `${tag}`]}
+    titleTransition={tag}
+    pageDesc={t.tagDesc(tag)}
+  >
+    <h1 slot="title" transition:name={tag}>{`Tag:${tag}`}</h1>
+    <ul>
+      {
+        posts.map(({ data }) => (
+          <Card
+            href={localePath(lang, `/posts/${slugify(data)}`)}
+            frontmatter={data}
+            lang={lang}
+          />
+        ))
+      }
+    </ul>
+  </Main>
+  <Footer />
+</Layout>

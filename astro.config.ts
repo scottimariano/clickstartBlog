@@ -13,11 +13,18 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [
-        remarkToc,
+        [
+          remarkToc,
+          { heading: "(table[ -]of[ -])?contents?|toc|tabla de contenidos" },
+        ],
         [
           remarkCollapse,
           {
-            test: "Table of contents",
+            test: "Table of contents|Tabla de contenidos",
+            summary: (heading: string) =>
+              /^tabla/i.test(heading)
+                ? `Ver ${heading.toLowerCase()}`
+                : `Open ${heading}`,
           },
         ],
       ],

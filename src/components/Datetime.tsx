@@ -1,12 +1,18 @@
-import { LOCALE } from "@config";
+import { ui, type Lang } from "@i18n";
 
 export interface Props {
   datetime: string | Date;
   size?: "sm" | "lg";
   className?: string;
+  lang?: Lang;
 }
 
-export default function Datetime({ datetime, size = "sm", className }: Props) {
+export default function Datetime({
+  datetime,
+  size = "sm",
+  className,
+  lang = "en",
+}: Props) {
   return (
     <div className={`flex items-center space-x-2 opacity-80 ${className}`}>
       <svg
@@ -19,16 +25,23 @@ export default function Datetime({ datetime, size = "sm", className }: Props) {
         <path d="M7 11h2v2H7zm0 4h2v2H7zm4-4h2v2h-2zm0 4h2v2h-2zm4-4h2v2h-2zm0 4h2v2h-2z"></path>
         <path d="M5 22h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2h-2V2h-2v2H9V2H7v2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2zM19 8l.001 12H5V8h14z"></path>
       </svg>
-      <span className="sr-only">Posted on:</span>
+      <span className="sr-only">{ui[lang].postedOn}</span>
       <span className={`italic ${size === "sm" ? "text-sm" : "text-base"}`}>
-        <FormattedDatetime datetime={datetime} />
+        <FormattedDatetime datetime={datetime} lang={lang} />
       </span>
     </div>
   );
 }
 
-const FormattedDatetime = ({ datetime }: { datetime: string | Date }) => {
+const FormattedDatetime = ({
+  datetime,
+  lang,
+}: {
+  datetime: string | Date;
+  lang: Lang;
+}) => {
   const myDatetime = new Date(datetime);
+  const LOCALE = ui[lang].dateLocale;
 
   const date = myDatetime.toLocaleDateString(LOCALE, {
     year: "numeric",
@@ -45,7 +58,7 @@ const FormattedDatetime = ({ datetime }: { datetime: string | Date }) => {
     <>
       {date}
       <span aria-hidden="true"> | </span>
-      <span className="sr-only">&nbsp;at&nbsp;</span>
+      <span className="sr-only">&nbsp;{ui[lang].at}&nbsp;</span>
       {time}
     </>
   );

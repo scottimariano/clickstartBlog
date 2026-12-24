@@ -14,7 +14,7 @@ commentsAvailable: true
 
 Many times, we push documentation to the back of our backlog, but it’s something very important for every developer.
 
-![Documentation](../../assets/images/posts/documentation.png)
+![Documentation](../../../assets/images/posts/documentation.png)
 
 ## Table of contents
 
@@ -28,7 +28,7 @@ Documenting is taking care of yourself.
 When you're just starting out as a developer, it's easy to underestimate the importance of leaving behind good documentation. After all, at that moment, the code is fresh in your mind, and everything makes sense. (A great coworker and mentor I once had used to say, "You're seeing the Matrix"). However, I assure you that in a few weeks, or months, when you return to that project, you'll be searching for explanations and culprits... (you might want to check who made that commit first). And if you didn't document it, you'll probably spend more time trying to remember what it did and why you did it that way.
 I like to think that documentation is like leaving yourself a map to avoid getting lost in the maze you created. And not just that, it’s also a way of showing professionalism. Well-documented code is code that facilitates teamwork and ensures the continuity of a project. Think of the person who will pick up your work in the future (which might be you). They’ll be grateful to find a clear and well-structured guide.
 
-![Documentation](../../assets/images/posts/iamdocumentation.jpeg)
+![Documentation](../../../assets/images/posts/iamdocumentation.jpeg)
 
 ### Learning the hard way
 
@@ -37,7 +37,7 @@ The result was that what should have been a few days' work turned into weeks of 
 
 The worst part is that I had just finished working on another project where I was exposing an API, and I had made sure to document everything thoroughly: clear examples, error handling, details on each endpoint, and even a test server to make life easier for others. So, my expectations were high, but I found myself facing a very different reality.
 
-![Documentation](../../assets/images/posts/api.webp)
+![Documentation](../../../assets/images/posts/api.webp)
 
 ### Why document properly?
 
