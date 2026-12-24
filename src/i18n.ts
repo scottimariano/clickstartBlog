@@ -44,7 +44,7 @@ export const ui = {
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     posts: "Posts",
-    tags: "Etiquetas",
+    tags: "Tags",
     search: "Buscar",
     aboutMe: "Sobre mí",
     toggleTheme: "Cambiar entre claro y oscuro",
